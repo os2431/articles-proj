@@ -1,0 +1,11 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+    <h1>Удаление публикации</h1>
+    <p>Вы уверены, что хотите удалить статью "<strong>{{ article.title }}</strong>"?</p>
+    
+    <form method="post">
+        <button type="submit" class="btn" style="background-color: #aa0000;">Да, удалить</button>
+        <a href="{% url 'article_list' %}" style="margin-left: 10px; color: #666;">Отмена</a>
+    </form>
+{% endblock %}

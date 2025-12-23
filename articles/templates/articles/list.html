@@ -1,0 +1,28 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+    <div class="header-actions">
+        <h1>Публикации</h1>
+        <div class="btn-group">
+            <a href="{% url 'api_view_page' %}" class="btn btn-secondary">API</a>
+            <a href="{% url 'article_create' %}" class="btn">Создать публикацию</a>
+        </div>
+    </div>
+
+    {% for article in articles %}
+        <div class="article-card">
+            <div class="article-title">{{ article.title }}</div>
+            
+            <div class="article-date">
+                {{ article.created_at|date:"d.m.Y H:i" }}
+            </div>
+
+            <div class="article-content">{{ article.content }}</div>
+            
+            <a href="{% url 'article_edit' article.id %}" class="btn-small">Редактировать</a>
+            <a href="{% url 'article_delete' article.id %}" class="btn-small" style="background-color: #aa0000; margin-left: 5px;">Удалить</a>
+        </div>
+    {% empty %}
+        <p>Публикаций пока нет.</p>
+    {% endfor %}
+{% endblock %}

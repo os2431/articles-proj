@@ -1,0 +1,38 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+    <div class="header-actions">
+        <h1>Данные из API</h1>
+        <a href="{% url 'article_list' %}" class="btn">Назад к списку</a>
+    </div>
+
+    <div id="api-content">Загрузка данных из API...</div>
+
+    <script>
+
+        async function loadArticles() {
+            try {
+                const response = await fetch('/articles/api/data/');
+                const data = await response.json();
+                
+                const container = document.getElementById('api-content');
+                container.innerHTML = ''; 
+
+                data.forEach(article => {
+                    const item = document.createElement('div');
+                    item.className = 'article-card';
+                    item.innerHTML = `
+                        <div class="article-title">${article.title}</div>
+                        <div class="article-date">ID: ${article.id} | Получено через JSON</div>
+                        <div class="article-content">${article.content}</div>
+                    `;
+                    container.appendChild(item);
+                });
+            } catch (error) {
+                console.error('Ошибка:', error);
+            }
+        }
+
+        loadArticles();
+    </script>
+{% endblock %}

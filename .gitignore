@@ -1,0 +1,21 @@
+venv/
+ENV/
+env/
+
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+*.sqlite3
+db.sqlite3
+
+.vscode/
+.idea/
+
+static/
+staticfiles/
+media/
+
+# Логи и временные файлы
+*.log
+.DS_Store
